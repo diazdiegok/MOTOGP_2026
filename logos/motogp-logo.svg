@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="MotoGP">
+  <rect width="40" height="40" rx="6" fill="#111120"/>
+  <path d="M6 28 L6 12 L14 12 L20 22 L26 12 L34 12 L34 28 L28 28 L28 18 L22 28 L18 28 L12 18 L12 28 Z" fill="#FF0000"/>
+  <text x="20" y="37" font-family="Arial Black,Helvetica,sans-serif" font-weight="900" font-size="7" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">GP</text>
+</svg>

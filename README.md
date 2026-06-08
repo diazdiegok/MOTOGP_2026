@@ -1,0 +1,50 @@
+# MotoGP 2026 — Tablero de Temporada
+
+Dashboard web estático de la temporada MotoGP 2026. Campeonato de pilotos y constructores, resultados por GP, sprint y filtros interactivos.
+
+## Stack
+
+- HTML / CSS / JS vanilla
+- [Chart.js](https://www.chartjs.org/) (preparado para Fase 2)
+- API oficial [MotoGP PulseLive](https://api.motogp.pulselive.com/motogp/v1)
+
+## Uso local
+
+```powershell
+cd "c:\Users\diego\Desktop\MotoGP_2026"
+npx serve -l 8080
+```
+
+Abrir http://127.0.0.1:8080
+
+## GitHub Pages
+
+Publicar la carpeta raíz en `diazdiegok.github.io/MotoGP_2026/`.
+
+## CORS / datos
+
+La API PulseLive bloquea peticiones directas del navegador. El tablero intenta:
+
+1. Proxies CORS (`codetabs`, `allorigins`)
+2. Caché local `cache/season-2026.json` si falla la red
+
+Regenerar caché:
+
+```powershell
+node scripts/build-cache.mjs
+```
+
+## Fase 1 (MVP)
+
+- Campeonato pilotos + constructores
+- Calendario 2026 (22 GPs)
+- Resultados de carrera con sprint y vuelta rápida
+- Filtros por GP / equipo / piloto
+- Perfil piloto y vista equipo
+
+## Fase 2 (pendiente)
+
+- H2H compañeros de equipo
+- Gráficos de evolución de puntos
+- Logos oficiales de equipos
+- Capturas Playwright para LinkedIn
