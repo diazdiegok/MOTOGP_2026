@@ -339,6 +339,7 @@ function applySeasonData({ seasonId, events, standings, races, fromCache = false
   enrichStandingsFromResults();
   enrichRaceExtras();
   applyTeamMeta();
+  syncTeamPalettes();
   populateDropdowns();
 }
 
@@ -461,7 +462,7 @@ async function enrichRidersMedia() {
       RIDERS[id].portraitUrl = typeof pics.portrait === 'string' ? pics.portrait : null;
       RIDERS[id].bikeUrl = pics.bike?.main || null;
       RIDERS[id].teamPictureUrl = team.picture || null;
-      RIDERS[id].teamColor = TEAMS[RIDERS[id].team]?.color || team.color || null;
+      RIDERS[id].teamColor = TEAMS[RIDERS[id].team]?.color || null;
     });
   } catch (err) {
     console.warn('No se pudieron cargar fotos oficiales de pilotos/motos:', err.message);

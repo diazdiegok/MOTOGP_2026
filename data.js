@@ -10,20 +10,21 @@ const CONSTRUCTOR_COLORS = {
 };
 
 const TEAM_COLORS = {
-  aprilia_racing:                    { color: '#E2051A', bg: 'rgba(226,5,26,.12)' },
-  ducati_lenovo_team:                { color: '#CC0000', bg: 'rgba(204,0,0,.12)' },
-  pertamina_enduro_vr46_racing_team: { color: '#E8FF00', bg: 'rgba(232,255,0,.08)' },
-  red_bull_ktm_factory_racing:       { color: '#FF4400', bg: 'rgba(255,68,0,.12)' },
-  red_bull_ktm_tech3:                { color: '#FF4400', bg: 'rgba(255,68,0,.1)' },
-  superfile_trackhouse_motogp_team:  { color: '#38BDF8', bg: 'rgba(56,189,248,.1)' },
-  trackhouse_motogp_team:            { color: '#38BDF8', bg: 'rgba(56,189,248,.1)' },
-  bk8_gresini_racing_motogp:         { color: '#00A3E0', bg: 'rgba(0,163,224,.12)' },
-  honda_hrc_castrol:                 { color: '#CC0000', bg: 'rgba(204,0,0,.12)' },
-  castrol_honda_lcr:                 { color: '#00A651', bg: 'rgba(0,166,81,.12)' },
-  pro_honda_lcr:                     { color: '#CC0000', bg: 'rgba(204,0,0,.1)' },
-  monster_energy_yamaha_motogp_team: { color: '#0033A0', bg: 'rgba(0,51,160,.12)' },
-  prima_pramac_yamaha_motogp:        { color: '#1D4ED8', bg: 'rgba(29,78,216,.12)' },
-  yamaha_factory_racing:             { color: '#0033A0', bg: 'rgba(0,51,160,.1)' },
+  aprilia_racing:                    { color: '#E2051A', bg: 'rgba(12,12,14,.88)' },
+  ducati_lenovo_team:                { color: '#CC0000', bg: 'rgba(204,0,0,.1)' },
+  pertamina_enduro_vr46_racing_team: { color: '#E8FF00', bg: 'rgba(38,38,38,.82)' },
+  red_bull_ktm_factory_racing:       { color: '#FF4400', bg: 'rgba(255,68,0,.1)' },
+  red_bull_ktm_tech3:                { color: '#FF4400', bg: 'rgba(255,68,0,.08)' },
+  superfile_trackhouse_motogp_team:  { color: '#38BDF8', bg: 'rgba(18,24,32,.85)' },
+  trackhouse_motogp_team:            { color: '#38BDF8', bg: 'rgba(18,24,32,.85)' },
+  bk8_gresini_racing_motogp:         { color: '#9BAEE4', bg: 'rgba(155,174,228,.1)' },
+  honda_hrc_castrol:                 { color: '#E50000', bg: 'rgba(229,0,0,.1)' },
+  castrol_honda_lcr:                 { color: '#00A651', bg: 'rgba(0,166,81,.1)' },
+  pro_honda_lcr:                     { color: '#E50000', bg: 'rgba(229,0,0,.08)' },
+  monster_energy_yamaha_motogp_team: { color: '#0A2D82', bg: 'rgba(10,45,130,.12)' },
+  prima_pramac_yamaha_motogp:        { color: '#1D4ED8', bg: 'rgba(29,78,216,.1)' },
+  yamaha_factory_racing:             { color: '#0A2D82', bg: 'rgba(10,45,130,.1)' },
+  lcr_honda:                         { color: '#00A651', bg: 'rgba(0,166,81,.1)' },
 };
 
 const TEAM_META = {
@@ -70,11 +71,32 @@ function getFlag(iso) {
   return COUNTRY_FLAGS[iso] || '🏳️';
 }
 
+function getTeamPalette(teamId) {
+  return TEAM_COLORS[teamId] || { color: '#FFFFFF', bg: 'rgba(255,255,255,.08)' };
+}
+
+function getConstructorPalette(constructorId) {
+  return CONSTRUCTOR_COLORS[constructorId] || { name: constructorId, color: '#FFFFFF', bg: 'rgba(255,255,255,.08)' };
+}
+
+function syncTeamPalettes() {
+  Object.keys(TEAMS).forEach(id => {
+    const palette = getTeamPalette(id);
+    TEAMS[id].color = palette.color;
+    TEAMS[id].bg = palette.bg;
+  });
+  Object.keys(CONSTRUCTORS).forEach(id => {
+    const palette = getConstructorPalette(id);
+    CONSTRUCTORS[id].color = palette.color;
+    CONSTRUCTORS[id].bg = palette.bg;
+  });
+}
+
 function ensureTeam(team) {
   const id = slugKey(team.name);
+  const palette = getTeamPalette(id);
+  const meta = TEAM_META[id] || {};
   if (!TEAMS[id]) {
-    const palette = TEAM_COLORS[id] || { color: '#FFFFFF', bg: 'rgba(255,255,255,.08)' };
-    const meta = TEAM_META[id] || {};
     TEAMS[id] = {
       id,
       name: team.name,
@@ -87,15 +109,23 @@ function ensureTeam(team) {
       bike: meta.bike,
       factory: meta.factory,
     };
+  } else {
+    TEAMS[id].name = team.name;
+    TEAMS[id].legacyId = team.legacy_id;
+    TEAMS[id].color = palette.color;
+    TEAMS[id].bg = palette.bg;
   }
   return id;
 }
 
 function ensureConstructor(constructor) {
   const id = slugKey(constructor.name);
+  const palette = getConstructorPalette(id);
   if (!CONSTRUCTORS[id]) {
-    const palette = CONSTRUCTOR_COLORS[id] || { name: constructor.name, color: '#FFFFFF', bg: 'rgba(255,255,255,.08)' };
     CONSTRUCTORS[id] = { id, name: palette.name || constructor.name, color: palette.color, bg: palette.bg };
+  } else {
+    CONSTRUCTORS[id].color = palette.color;
+    CONSTRUCTORS[id].bg = palette.bg;
   }
   return id;
 }
@@ -166,7 +196,7 @@ function getRiderFaceHtml(riderId, teamColor) {
 function getRiderProCard(riderId, stats = {}) {
   const r = RIDERS[riderId];
   const team = TEAMS[r.team] || {};
-  const tc = r.teamColor || team.color || '#fff';
+  const tc = team.color || r.teamColor || '#fff';
   const bikeUrl = getRiderBikeUrl(riderId);
   const meta = TEAM_META[r.team] || {};
   const { position = '—', points = 0, best = '—', constructor = '—' } = stats;
