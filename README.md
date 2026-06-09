@@ -42,9 +42,13 @@ node scripts/build-cache.mjs
 - Filtros por GP / equipo / piloto
 - Perfil piloto y vista equipo
 
-## Fase 2 (pendiente)
+## Publicación (LinkedIn)
 
-- H2H compañeros de equipo
-- Gráficos de evolución de puntos
-- Logos oficiales de equipos
-- Capturas Playwright para LinkedIn
+Carpeta `publicacion/` con textos y capturas para redes:
+
+```powershell
+npm run serve
+npm run capture
+```
+
+Ver `publicacion/README.md` y `publicacion/LINKEDIN.md`.

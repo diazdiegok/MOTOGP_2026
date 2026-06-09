@@ -121,6 +121,50 @@ main{max-width:1600px;margin:0 auto;padding:28px;position:relative;z-index:1}
 .data-badge.manual{background:rgba(229,9,20,.12);border:1px solid var(--accent);color:var(--accent)}
 .data-badge.simulated{background:rgba(150,150,200,.12);border:1px solid rgba(150,150,200,.5);color:rgba(180,180,220,1)}
 .data-warning{background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.25);border-radius:var(--r);padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--yellow);line-height:1.5}
+
+/* RIDER PRO CARD (mismo layout que F1) */
+.driver-pro-card{display:grid;grid-template-columns:minmax(220px,280px) 1fr minmax(280px,300px);gap:0;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r3);position:relative;overflow:hidden;min-height:380px}
+.driver-pro-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--dpc-color,#FF0000),transparent);z-index:2}
+.dpc-bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 75%,var(--dpc-color)22,transparent 58%),radial-gradient(ellipse at 88% 25%,var(--dpc-color)08,transparent 50%);pointer-events:none}
+.dpc-visual-col{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;padding:16px 12px 18px 18px;z-index:1}
+.dpc-face-area{flex:1;display:flex;align-items:flex-end;justify-content:center;position:relative;min-height:240px;overflow:visible}
+.dpc-face-studio{position:relative;width:260px;height:320px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 50% 85%,var(--dpc-color,#3671C6)28,#080810 72%);box-shadow:0 18px 42px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.06);flex-shrink:0}
+.dpc-face-studio::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.1) 32%,transparent 55%);pointer-events:none;z-index:2}
+.dpc-face-img{width:100%;max-width:280px;max-height:300px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 32px rgba(0,0,0,.7));position:relative;z-index:2}
+.dpc-face-img.is-official{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center top;transform:scale(1.08);transform-origin:center top;filter:contrast(1.03) saturate(1.05) drop-shadow(0 14px 32px rgba(0,0,0,.7))}
+.dpc-face-img.is-hidden{display:none}
+.dpc-face-fallback{display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:180px;height:220px;background:linear-gradient(180deg,var(--bg2),var(--bg4));border:2px dashed var(--border2);border-radius:var(--r2);margin-bottom:8px}
+.dpc-face-fallback.is-visible{display:flex}
+.dpc-face-initials{font-family:var(--font);font-size:42px;font-weight:900;color:var(--dpc-color,#fff);opacity:.7}
+.dpc-face-fb-label{font-size:12px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.dpc-visual-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:8px;position:relative;z-index:3}
+.dpc-number-badge{display:flex;align-items:baseline;gap:2px;padding:10px 16px;border-radius:var(--r2);border:2px solid;font-family:var(--font);line-height:1;flex-shrink:0}
+.dpc-number-hash{font-size:18px;font-weight:700;opacity:.7}
+.dpc-number-val{font-size:42px;font-weight:900;letter-spacing:-1px}
+.dpc-helmet-side{width:72px;height:72px;border-radius:50%;border:2px solid;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,.4);transform:translateY(-4px)}
+.dpc-helmet-inner{width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.dpc-helmet-inner svg{width:100%;height:100%}
+.dpc-season-tag{position:absolute;top:16px;left:16px;font-family:var(--font);font-size:9px;font-weight:800;letter-spacing:2px;background:rgba(0,0,0,.55);border:1px solid var(--dpc-color,#FF0000);color:var(--dpc-color,#FF0000);padding:4px 10px;border-radius:100px;z-index:4}
+.dpc-main{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;z-index:1}
+.dpc-flag{font-size:28px;line-height:1;margin-bottom:6px}
+.dpc-name{font-family:var(--font);font-size:34px;font-weight:900;letter-spacing:2px;line-height:1.05;margin:0}
+.dpc-sub{font-size:13px;color:var(--text2);margin-top:6px}
+.dpc-team-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:11px;margin-top:12px;width:fit-content}
+.dpc-stats{margin-top:20px!important}
+.dpc-car-col{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 10px;border-left:1px solid var(--border);background:transparent;z-index:1}
+.dpc-car-block{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%}
+.dpc-car-label{font-size:8px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--text3);text-align:center;line-height:1.3;margin:0}
+.dpc-car-thumb{width:172px;height:120px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+.dpc-bike-thumb{width:280px;height:220px;filter:drop-shadow(0 18px 32px rgba(0,0,0,.6))}
+.dpc-car-img{width:100%;height:100%;object-fit:contain;object-position:center center;transition:transform .25s ease}
+.dpc-bike-img{object-fit:contain;object-position:center bottom;transform:scale(1.08)}
+.dpc-bike-fallback{font-size:64px;opacity:.45}
+.dpc-car-col:hover .dpc-car-img{transform:scale(1.03)}
+.dpc-car-col:hover .dpc-bike-img{transform:scale(1.12)}
+.dpc-car-meta{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.dpc-car-name{font-family:var(--font);font-size:12px;font-weight:800;margin:0;color:var(--dpc-color,#fff);line-height:1.1}
+.dpc-car-team{font-size:10px;color:var(--text3);margin:0;line-height:1.2}
+@media(max-width:1000px){.driver-pro-card{grid-template-columns:1fr}.dpc-visual-col{min-height:300px;padding:14px}.dpc-face-studio{width:220px;height:290px}.dpc-car-col{border-left:none;border-top:1px solid var(--border);padding:20px 16px}.dpc-car-block{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:14px}.dpc-bike-thumb{width:300px;height:220px;flex-shrink:0}.dpc-car-meta{align-items:flex-start;text-align:left}}
 .cal-row-click{cursor:pointer;transition:background .15s}
 .cal-row-click:hover td{background:rgba(255,255,255,.04)!important}
 .status-label{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:0;line-height:1.35}

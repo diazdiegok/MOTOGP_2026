@@ -386,10 +386,10 @@ async function loadMotoGPData(options = {}) {
   const forceLive = options.forceLive === true;
   showLoading(true);
 
-  const finish = (fromCache) => {
+  const finish = async () => {
+    await enrichRidersMedia();
     showLoading(false);
     updateDashboard();
-    if (fromCache) prependCacheBanner();
   };
 
   if (!forceLive) {
@@ -402,7 +402,7 @@ async function loadMotoGPData(options = {}) {
         races: cache.races,
         fromCache: true,
       });
-      finish(true);
+      await finish();
       return;
     } catch (_) { /* sin caché, intentar API */ }
   }
@@ -433,7 +433,7 @@ async function loadMotoGPData(options = {}) {
     }));
 
     applySeasonData({ seasonId: season.id, events, standings: standingsRes, races: racePayloads });
-    finish(false);
+    await finish();
   } catch (err) {
     try {
       const cache = await loadSeasonCache();
@@ -444,7 +444,7 @@ async function loadMotoGPData(options = {}) {
         races: cache.races,
         fromCache: true,
       });
-      finish(true);
+      await finish();
     } catch (cacheErr) {
       console.error(err, cacheErr);
       showLoading(false);
@@ -458,13 +458,30 @@ async function loadMotoGPData(options = {}) {
   }
 }
 
-function prependCacheBanner() {
-  const main = document.getElementById('mainContent');
-  if (!main || main.querySelector('.data-warning')) return;
-  const banner = document.createElement('div');
-  banner.className = 'data-warning mb16';
-  banner.innerHTML = 'ℹ️ Carga rápida desde caché local. Pulsa <strong>Actualizar</strong> para datos en vivo desde la API.';
-  main.prepend(banner);
+async function enrichRidersMedia() {
+  try {
+    const data = await apiFetch(`/riders?seasonYear=${SEASON_YEAR}&categoryId=3`);
+    const motogp = (Array.isArray(data) ? data : []).filter(
+      r => r.current_career_step?.category?.legacy_id === 3
+    );
+    motogp.forEach(api => {
+      const fullName = `${api.name || ''} ${api.surname || ''}`.trim();
+      const id = slugKey(fullName);
+      if (!RIDERS[id]) return;
+      const step = api.current_career_step || {};
+      const pics = step.pictures || {};
+      const team = step.team || {};
+      RIDERS[id].nickname = step.short_nickname || api.nickname || null;
+      RIDERS[id].number = step.number ?? RIDERS[id].number;
+      RIDERS[id].profileUrl = pics.profile?.main || null;
+      RIDERS[id].portraitUrl = typeof pics.portrait === 'string' ? pics.portrait : null;
+      RIDERS[id].bikeUrl = pics.bike?.main || null;
+      RIDERS[id].teamPictureUrl = team.picture || null;
+      RIDERS[id].teamColor = team.color || TEAMS[RIDERS[id].team]?.color || null;
+    });
+  } catch (err) {
+    console.warn('No se pudieron cargar fotos oficiales de pilotos/motos:', err.message);
+  }
 }
 
 function buildStandings(apiStandings) {
@@ -1096,24 +1113,12 @@ function renderRiderProfile(container, riderId) {
   }
 
   wrap.innerHTML = `
-    <div class="driver-hero mb24" style="background:linear-gradient(135deg,${team.color}15,var(--bg3));border-color:${team.color}40;position:relative">
-      <div class="driver-num-bg">${r.number}</div>
-      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:20px">
-        <div style="width:85px;height:85px;flex-shrink:0">${getRiderHelmetSVG(riderId, team.color)}</div>
-        <div style="z-index:1">
-          <div style="font-size:24px;line-height:1;margin-bottom:4px">${r.flag}</div>
-          <h1 class="driver-name" style="margin:0">${r.name}</h1>
-          <div class="driver-nat">${r.nationality} | ${team.name}</div>
-          <div class="driver-team-pill" style="margin-top:8px">${getTeamLogoInline(r.team)} Piloto #${r.number} · ${CONSTRUCTORS[r.constructor]?.name || ''}</div>
-        </div>
-      </div>
-      <div class="driver-info-grid">
-        <div class="dinfo"><div class="dinfo-label">Posición Mundial</div><div class="dinfo-value accent" style="color:var(--accent)">${position > 0 ? position + 'º' : '—'}</div></div>
-        <div class="dinfo"><div class="dinfo-label">Puntos Totales</div><div class="dinfo-value">${points} <span style="font-size:10px;color:var(--text2)">PTS</span></div></div>
-        <div class="dinfo"><div class="dinfo-label">Constructor</div><div class="dinfo-value" style="font-size:14px">${CONSTRUCTORS[r.constructor]?.name || '—'}</div></div>
-        <div class="dinfo"><div class="dinfo-label">Mejor Resultado '26</div><div class="dinfo-value green">${bestResult}</div></div>
-      </div>
-    </div>
+    ${getRiderProCard(riderId, {
+      position: position > 0 ? `${position}º` : '—',
+      points,
+      best: bestResult,
+      constructor: CONSTRUCTORS[r.constructor]?.name || '—',
+    })}
     <div class="g2 mb24">
       <div class="card">
         <div class="sec-header" style="margin-bottom:12px"><span class="sec-title">Perfil</span><div class="sec-line"></div></div>

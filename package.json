@@ -1,0 +1,20 @@
+{
+  "name": "motogp_2026",
+  "version": "1.0.0",
+  "description": "Tablero interactivo de la temporada MotoGP 2026. Campeonato, resultados, sprint y perfiles con fotos oficiales.",
+  "main": "app.js",
+  "scripts": {
+    "serve": "npx --yes serve -l 8080",
+    "capture": "node capture-screenshots.mjs",
+    "capture:destacadas": "node capture-screenshots.mjs --destacadas"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diazdiegok/MOTOGP_2026.git"
+  },
+  "license": "ISC",
+  "homepage": "https://github.com/diazdiegok/MOTOGP_2026#readme",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

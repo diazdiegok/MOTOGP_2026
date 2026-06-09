@@ -112,11 +112,105 @@ function ensureRider(rider, teamId, constructorId) {
       flag: getFlag(rider.country?.iso),
       nationality: rider.country?.name || '',
       legacyId: rider.legacy_id,
+      nickname: null,
+      profileUrl: null,
+      portraitUrl: null,
+      bikeUrl: null,
+      teamPictureUrl: null,
+      teamColor: null,
     };
     if (!TEAM_RIDERS[teamId]) TEAM_RIDERS[teamId] = [];
     if (!TEAM_RIDERS[teamId].includes(id)) TEAM_RIDERS[teamId].push(id);
   }
+  if (rider.number != null) RIDERS[id].number = rider.number;
   return id;
+}
+
+function getRiderBikeUrl(riderId) {
+  const r = RIDERS[riderId];
+  if (!r) return null;
+  return r.bikeUrl || r.teamPictureUrl || null;
+}
+
+function getRiderProfileUrl(riderId) {
+  const r = RIDERS[riderId];
+  if (!r) return null;
+  return r.profileUrl || r.portraitUrl || null;
+}
+
+function getRiderFaceHtml(riderId, teamColor) {
+  const url = getRiderProfileUrl(riderId);
+  const r = RIDERS[riderId];
+  const name = r?.name || riderId;
+  const fbId = `face-fb-${riderId}`;
+  if (url) {
+    return `
+      <div class="dpc-face-studio">
+        <img src="${url}" alt="${name}" class="dpc-face-img is-official" referrerpolicy="no-referrer" loading="eager"
+          onerror="this.classList.add('is-hidden');document.getElementById('${fbId}').classList.add('is-visible');" />
+      </div>
+      <div id="${fbId}" class="dpc-face-fallback">
+        <span class="dpc-face-initials">${r?.short || 'MGP'}</span>
+        <span class="dpc-face-fb-label">${name.split(' ').pop()}</span>
+      </div>`;
+  }
+  return `<div class="dpc-face-fallback is-visible">
+    <span class="dpc-face-initials">${r?.short || 'MGP'}</span>
+    <span class="dpc-face-fb-label">${name.split(' ').pop()}</span>
+  </div>`;
+}
+
+function getRiderProCard(riderId, stats = {}) {
+  const r = RIDERS[riderId];
+  const team = TEAMS[r.team] || {};
+  const tc = r.teamColor || team.color || '#fff';
+  const bikeUrl = getRiderBikeUrl(riderId);
+  const meta = TEAM_META[r.team] || {};
+  const { position = '—', points = 0, best = '—', constructor = '—' } = stats;
+  const nick = r.nickname ? `${r.nickname} · ` : '';
+
+  return `
+    <div class="driver-pro-card mb24" style="--dpc-color:${tc}">
+      <div class="dpc-bg-glow"></div>
+      <div class="dpc-visual-col">
+        <div class="dpc-season-tag">MotoGP 2026</div>
+        <div class="dpc-face-area">${getRiderFaceHtml(riderId, tc)}</div>
+        <div class="dpc-visual-footer">
+          <div class="dpc-number-badge" style="color:${tc};border-color:${tc}50;background:${tc}12">
+            <span class="dpc-number-hash">#</span><span class="dpc-number-val">${r.number}</span>
+          </div>
+          <div class="dpc-helmet-side" style="border-color:${tc}60" title="Casco ${team.name || ''}">
+            <div class="dpc-helmet-inner">${getRiderHelmetSVG(riderId, tc)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="dpc-main">
+        <div class="dpc-flag">${r.flag}</div>
+        <h1 class="dpc-name">${r.name}</h1>
+        <div class="dpc-sub">${nick}${r.nationality} · #${r.number} · ${team.name || '—'}</div>
+        <div class="dpc-team-pill">${getTeamLogoInline(r.team)} ${meta.bike || 'MotoGP'} · ${CONSTRUCTORS[r.constructor]?.name || meta.factory || ''}</div>
+        <div class="driver-info-grid dpc-stats">
+          <div class="dinfo"><div class="dinfo-label">Posición Mundial</div><div class="dinfo-value accent" style="color:var(--accent)">${position}</div></div>
+          <div class="dinfo"><div class="dinfo-label">Puntos</div><div class="dinfo-value">${points} <span style="font-size:10px;color:var(--text2)">PTS</span></div></div>
+          <div class="dinfo"><div class="dinfo-label">Constructor</div><div class="dinfo-value" style="font-size:14px">${constructor}</div></div>
+          <div class="dinfo"><div class="dinfo-label">Mejor '26</div><div class="dinfo-value green">${best}</div></div>
+        </div>
+      </div>
+      <div class="dpc-car-col">
+        <div class="dpc-car-block">
+          <div class="dpc-car-label">Moto 2026</div>
+          <div class="dpc-car-thumb dpc-bike-thumb">
+            ${bikeUrl
+              ? `<img src="${bikeUrl}" alt="${meta.bike || 'Moto'}" class="dpc-car-img dpc-bike-img" referrerpolicy="no-referrer" loading="eager" onerror="this.style.opacity='0.3'" />`
+              : `<div class="dpc-bike-fallback" style="color:${tc}">🏍️</div>`}
+          </div>
+          <div class="dpc-car-meta">
+            <div class="dpc-car-name">${meta.bike || 'MotoGP'}</div>
+            <div class="dpc-car-team">${team.name || '—'}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
 }
 
 function getTeamLogoInline(teamId) {
