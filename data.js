@@ -1,27 +1,29 @@
 // ─── MOTOGP 2026 STATIC DATA ────────────────────────────────────────────────
 
+// Colores oficiales de livery 2026 (constructores + equipos satélite)
 const CONSTRUCTOR_COLORS = {
-  ducati:  { name: 'Ducati',  color: '#E60012', bg: 'rgba(230,0,18,.15)' },
-  aprilia: { name: 'Aprilia', color: '#00B140', bg: 'rgba(0,177,64,.15)' },
-  honda:   { name: 'Honda',   color: '#E40521', bg: 'rgba(228,5,33,.15)' },
-  yamaha:  { name: 'Yamaha',  color: '#0046AD', bg: 'rgba(0,70,173,.15)' },
-  ktm:     { name: 'KTM',     color: '#FF6600', bg: 'rgba(255,102,0,.15)' },
+  ducati:  { name: 'Ducati',  color: '#CC0000', bg: 'rgba(204,0,0,.14)' },
+  aprilia: { name: 'Aprilia', color: '#E2051A', bg: 'rgba(226,5,26,.14)' },
+  honda:   { name: 'Honda',   color: '#CC0000', bg: 'rgba(204,0,0,.14)' },
+  yamaha:  { name: 'Yamaha',  color: '#0033A0', bg: 'rgba(0,51,160,.14)' },
+  ktm:     { name: 'KTM',     color: '#FF4400', bg: 'rgba(255,68,0,.14)' },
 };
 
 const TEAM_COLORS = {
-  aprilia_racing:                    { color: '#00B140', bg: 'rgba(0,177,64,.12)' },
-  ducati_lenovo_team:                { color: '#E60012', bg: 'rgba(230,0,18,.12)' },
-  pertamina_enduro_vr46_racing_team: { color: '#FFD700', bg: 'rgba(255,215,0,.1)' },
-  red_bull_ktm_factory_racing:       { color: '#FF6600', bg: 'rgba(255,102,0,.12)' },
-  red_bull_ktm_tech3:                { color: '#FF6600', bg: 'rgba(255,102,0,.1)' },
-  superfile_trackhouse_motogp_team:  { color: '#FFFFFF', bg: 'rgba(255,255,255,.08)' },
-  bk8_gresini_racing_motogp:         { color: '#00AEEF', bg: 'rgba(0,174,239,.12)' },
-  honda_hrc_castrol:                 { color: '#E40521', bg: 'rgba(228,5,33,.12)' },
-  castrol_honda_lcr:                 { color: '#E40521', bg: 'rgba(228,5,33,.1)' },
-  pro_honda_lcr:                     { color: '#E40521', bg: 'rgba(228,5,33,.1)' },
-  monster_energy_yamaha_motogp_team: { color: '#0046AD', bg: 'rgba(0,70,173,.12)' },
-  prima_pramac_yamaha_motogp:        { color: '#0046AD', bg: 'rgba(0,70,173,.1)' },
-  yamaha_factory_racing:             { color: '#0046AD', bg: 'rgba(0,70,173,.1)' },
+  aprilia_racing:                    { color: '#E2051A', bg: 'rgba(226,5,26,.12)' },
+  ducati_lenovo_team:                { color: '#CC0000', bg: 'rgba(204,0,0,.12)' },
+  pertamina_enduro_vr46_racing_team: { color: '#E8FF00', bg: 'rgba(232,255,0,.08)' },
+  red_bull_ktm_factory_racing:       { color: '#FF4400', bg: 'rgba(255,68,0,.12)' },
+  red_bull_ktm_tech3:                { color: '#FF4400', bg: 'rgba(255,68,0,.1)' },
+  superfile_trackhouse_motogp_team:  { color: '#38BDF8', bg: 'rgba(56,189,248,.1)' },
+  trackhouse_motogp_team:            { color: '#38BDF8', bg: 'rgba(56,189,248,.1)' },
+  bk8_gresini_racing_motogp:         { color: '#00A3E0', bg: 'rgba(0,163,224,.12)' },
+  honda_hrc_castrol:                 { color: '#CC0000', bg: 'rgba(204,0,0,.12)' },
+  castrol_honda_lcr:                 { color: '#00A651', bg: 'rgba(0,166,81,.12)' },
+  pro_honda_lcr:                     { color: '#CC0000', bg: 'rgba(204,0,0,.1)' },
+  monster_energy_yamaha_motogp_team: { color: '#0033A0', bg: 'rgba(0,51,160,.12)' },
+  prima_pramac_yamaha_motogp:        { color: '#1D4ED8', bg: 'rgba(29,78,216,.12)' },
+  yamaha_factory_racing:             { color: '#0033A0', bg: 'rgba(0,51,160,.1)' },
 };
 
 const TEAM_META = {
@@ -31,6 +33,7 @@ const TEAM_META = {
   red_bull_ktm_factory_racing:       { abbr: 'KTM', principal: 'Aki Ajo', base: 'Mattighofen, Austria', bike: 'RC16', factory: 'KTM' },
   red_bull_ktm_tech3:                { abbr: 'TEC', principal: 'Hervé Poncharal', base: 'Les Arcs, Francia', bike: 'RC16', factory: 'KTM' },
   superfile_trackhouse_motogp_team:  { abbr: 'TRK', principal: 'Davide Brivio', base: 'Oxford, RU', bike: 'Desmosedici GP24', factory: 'Ducati' },
+  trackhouse_motogp_team:            { abbr: 'TRK', principal: 'Davide Brivio', base: 'Oxford, RU', bike: 'Desmosedici GP24', factory: 'Ducati' },
   bk8_gresini_racing_motogp:         { abbr: 'GRE', principal: 'Nadia Padovani', base: 'Cattolica, Italia', bike: 'Desmosedici GP24', factory: 'Ducati' },
   honda_hrc_castrol:                 { abbr: 'HRC', principal: 'Shinji Aoyama', base: 'Saitama, Japón', bike: 'RC213V', factory: 'Honda' },
   castrol_honda_lcr:                 { abbr: 'LCR', principal: 'Lucio Cecchinello', base: 'Monte Carlo, Mónaco', bike: 'RC213V', factory: 'Honda' },

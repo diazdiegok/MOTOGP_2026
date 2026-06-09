@@ -23,10 +23,12 @@ Publicar la carpeta raíz en `diazdiegok.github.io/MotoGP_2026/`.
 
 ## CORS / datos
 
-La API PulseLive bloquea peticiones directas del navegador. El tablero intenta:
+La API PulseLive bloquea peticiones directas del navegador. Al abrir la página el tablero intenta:
 
-1. Proxies CORS (`codetabs`, `allorigins`)
-2. Caché local `cache/season-2026.json` si falla la red
+1. **API en vivo** (con proxies CORS: `codetabs`, `allorigins`)
+2. **Caché local** `cache/season-2026.json` solo si la API falla
+
+Tras cada carrera, al recargar la página deberías ver resultados nuevos si la API ya los publicó.
 
 Regenerar caché:
 

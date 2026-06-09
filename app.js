@@ -78,7 +78,7 @@ function resetFilters() {
 async function refreshData() {
   const btn = document.getElementById('btnRefresh');
   if (btn) { btn.disabled = true; btn.classList.add('spinning'); }
-  await loadMotoGPData({ forceLive: true });
+  await loadMotoGPData();
   if (btn) { btn.disabled = false; btn.classList.remove('spinning'); }
 }
 
@@ -382,8 +382,7 @@ function enrichStandingsFromResults() {
 
 // ─── DATA LOAD ──────────────────────────────────────────────────────────────
 
-async function loadMotoGPData(options = {}) {
-  const forceLive = options.forceLive === true;
+async function loadMotoGPData() {
   showLoading(true);
 
   const finish = async () => {
@@ -391,21 +390,6 @@ async function loadMotoGPData(options = {}) {
     showLoading(false);
     updateDashboard();
   };
-
-  if (!forceLive) {
-    try {
-      const cache = await loadSeasonCache();
-      applySeasonData({
-        seasonId: cache.seasonId,
-        events: cache.events,
-        standings: cache.standings,
-        races: cache.races,
-        fromCache: true,
-      });
-      await finish();
-      return;
-    } catch (_) { /* sin caché, intentar API */ }
-  }
 
   try {
     const seasons = await apiFetch('/results/seasons');
@@ -477,7 +461,7 @@ async function enrichRidersMedia() {
       RIDERS[id].portraitUrl = typeof pics.portrait === 'string' ? pics.portrait : null;
       RIDERS[id].bikeUrl = pics.bike?.main || null;
       RIDERS[id].teamPictureUrl = team.picture || null;
-      RIDERS[id].teamColor = team.color || TEAMS[RIDERS[id].team]?.color || null;
+      RIDERS[id].teamColor = TEAMS[RIDERS[id].team]?.color || team.color || null;
     });
   } catch (err) {
     console.warn('No se pudieron cargar fotos oficiales de pilotos/motos:', err.message);
